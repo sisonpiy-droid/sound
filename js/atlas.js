@@ -135,7 +135,7 @@ scene.add(skyQuad);
       dummy.position.set(pos[i*3], pos[i*3+1], pos[i*3+2]);
       
       // Scale based on original aSize logic but adjusted for 3D sphere volume
-      let s = size[i] * 0.15; 
+      let s = size[i] * 3.5; // Scaled up slightly for 3D physical volume 
       dummy.scale.set(s, s, s);
       dummy.updateMatrix();
       pts.setMatrixAt(i, dummy.matrix);
@@ -151,7 +151,7 @@ scene.add(skyQuad);
   const dirLight = new THREE.DirectionalLight(0xffffff, 2.5);
   dirLight.position.set(100, 100, 500);
   scene.add(dirLight);
-  const fillLight = new THREE.DirectionalLight(0x00f0ff, 1.5);
+  const fillLight = new THREE.DirectionalLight(0x00f0ff, 3.0);
   fillLight.position.set(-100, -100, -500);
   scene.add(fillLight);
  pts.frustumCulled = false; pts.renderOrder = -9;
